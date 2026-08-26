@@ -1,0 +1,47 @@
+[Q] co to jest|czym jest|nasa space apps|space apps challenge|hackathon|wydarzenie|impreza|rzeszów
+[A] NASA Space Apps Challenge Rzeszów 2025 to hackathon – maraton projektowania i kreatywności. Uczestnicy wykorzystują otwarte dane NASA, aby tworzyć innowacyjne rozwiązania problemów na Ziemi i w kosmosie.
+
+[Q] kiedy|data|termin|o której|kiedy się odbywa|kiedy jest
+[A] Wydarzenie odbędzie się 4–5 października 2025 r., w godzinach 9:00–17:00.
+
+[Q] gdzie|lokalizacja|adres|miejsce|gdzie się odbywa
+[A] Spotykamy się w PCI ProtoLab, ul. Lenartowicza 6 w Rzeszowie. Wydarzenie ma formę hybrydową – można uczestniczyć także online na platformie Discord.
+
+[Q] ile nagród|pula nagród|nagrody|wartość nagród|jakie są nagrody
+[A] Pula nagród wynosi 5000 zł. Organizator przewidział nagrody dla najlepszych zespołów.
+
+[Q] czy płatne|koszt|cena|czy wydarzenie jest płatne|czy darmowe|ile kosztuje
+[A] Udział w wydarzeniu jest całkowicie bezpłatny.
+
+[Q] jak się zarejestrować|rejestracja|zapisy|jak wziąć udział|jak dołączyć|zapisać się
+[A] Aby wziąć udział, wystarczy zarejestrować się poprzez stronę wydarzenia (przycisk „Sign Up”). Każdy członek zespołu musi zarejestrować się osobno i otrzyma indywidualne potwierdzenie e-mail.
+
+[Q] ile osób|zespół|uczestnicy|ilu uczestników|maksymalny zespół|minimalny zespół
+[A] Możesz wziąć udział samodzielnie lub w zespole liczącym maksymalnie 6 osób.
+
+[Q] co zapewniacie|zapewnienie|jedzenie|wyżywienie|posiłki|internet|stanowisko|co dostanę
+[A] Organizator zapewnia stanowisko do pracy z internetem i zasilaniem, wyżywienie oraz nagrody dla najlepszych zespołów.
+
+[Q] kontakt|organizator|koordynator|do kogo napisać|kto prowadzi|numer telefonu|email
+[A] Koordynatorem wydarzenia jest Kacper Moczarny. Można pisać na adres k.moczarny@pcinn.org lub zadzwonić pod numer +48 798 870 455.
+
+[Q] kto organizuje|organizator|pci|centrum innowacji
+[A] Organizatorem lokalnym NASA Space Apps Challenge Rzeszów 2025 jest Podkarpackie Centrum Innowacji.
+
+[Q] agenda|plan wydarzenia|harmonogram|rozkład|kiedy przerwy|program
+[A] Szczegółowy harmonogram wydarzenia znajdziesz na stronie: https://www.spaceappschallenge.org/2025/local-events/rzeszow/?tab=schedule. 
+Sobota: 9:00 rejestracja, 10:00 rozpoczęcie, 11:00 lunch, 15:00 obiad, 17:00 koniec dnia. 
+Niedziela: 9:00 start pracy, 10:00 lunch, 15:00 obiad, 17:00 zakończenie dnia, 23:59 deadline na przesłanie projektów.
+
+[Q] jakie wyzwania|zadania|challenges|co trzeba zrobić|projekty|tematy
+[A] NASA przygotowała 18 wyzwań tematycznych, m.in. sztuczna inteligencja, biologia kosmiczna, klimat, oceany, rolnictwo, habitaty kosmiczne czy recykling na Marsie. Listę zadań znajdziesz na https://www.spaceappschallenge.org/2025/challenges/.
+
+[Q] regulamin|zasady|uczestnictwo|warunki|ograniczenia|wiek|kto może brać udział
+[A] Udział w hackathonie jest darmowy i dobrowolny. Mogą uczestniczyć wszyscy, również osoby niepełnoletnie (za zgodą opiekuna). Projekty muszą być oparte na danych NASA. Szczegółowy regulamin jest dostępny na stronie: https://www.spaceappschallenge.org/resources/.
+
+[Q] ocena|jury|wyniki|kryteria|nagroda globalna|global awards
+[A] Projekty oceniane są przez Jury na podstawie wytycznych NASA. Wyniki lokalne zostaną ogłoszone 6 października 2025 r. Zwycięskie projekty mogą przejść do etapu globalnego i ubiegać się o Global Awards.
+
+[Q] dane osobowe|rodo|prywatność|ochrona danych
+[A] Administratorem danych osobowych jest Podkarpackie Centrum Innowacji. Dane uczestników są chronione zgodnie z RODO. Szczegóły znajdziesz w regulaminie.
+

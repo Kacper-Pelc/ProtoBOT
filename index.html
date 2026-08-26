@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackBOT - PCI Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row">
+        
+        <div class="col-lg-4">
+            <div class="card p-4 text-center">
+                <h2 class="text-primary pci-header mb-3">HACKBOT - PCI</h2>
+                <div id="statusIndicator" class="mb-4 status-offline">Inicjalizacja...</div>
+                
+                <hr class="border-secondary mb-4">
+                
+                <div class="d-grid gap-3">
+                    <form action="/bot/status" method="POST">
+                        <input type="hidden" name="action" value="start">
+                        <button type="submit" class="btn btn-outline-success w-100 py-2 btn-action">▶ URUCHOM BOTA</button>
+                    </form>
+                    
+                    <form action="/bot/status" method="POST">
+                        <input type="hidden" name="action" value="restart">
+                        <button type="submit" class="btn btn-outline-warning w-100 py-2 btn-action">🔄 RESTARTUJ PROCES</button>
+                    </form>
+                    
+                    <form action="/bot/status" method="POST">
+                        <input type="hidden" name="action" value="stop">
+                        <button type="submit" class="btn btn-outline-danger w-100 py-2 btn-action">🛑 ZATRZYMAJ KLIENTA</button>
+                    </form>
+                </div>
+                
+                <div class="mt-4 pt-3 text-muted small border-top border-secondary">
+                    System Zarządzania Ambasadorami v2.5<br>
+                    PCI ProtoLab Rzeszów
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                    <h4 class="m-0 text-white"><i class="bi bi-database"></i> Przeglądarka Bazy Danych</h4>
+                    <ul class="nav nav-pills mt-2 mt-md-0" id="dbTabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" onclick="loadTable('verifications', this)">Weryfikacje</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="loadTable('faq', this)">Baza FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="table-container border border-secondary rounded">
+                    <table class="table table-dark table-striped table-hover mb-0" id="mainTable">
+                        <thead id="tableHead" class="sticky-top bg-dark border-bottom border-secondary">
+                            </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="10" class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status"></div>
+                                    <div class="mt-2">Ładowanie danych z MySQL...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-3 text-muted small">
+                    * Kliknij "Usuń Całą Drużynę", aby automatycznie usunąć rolę, kanał i rekordy bazy.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentTable = 'verifications';
+
+    function loadTable(tableName, element) {
+        currentTable = tableName;
+        
+        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+        if(element) element.classList.add('active');
+
+        fetch(`/db-data/${tableName}`)
+            .then(res => res.json())
+            .then(data => {
+                const head = document.getElementById('tableHead');
+                const body = document.getElementById('tableBody');
+                head.innerHTML = ''; 
+                body.innerHTML = '';
+
+                if (!data || data.length === 0) {
+                    body.innerHTML = `<tr><td colspan="10" class="text-center py-5 text-muted">Brak rekordów w tabeli ${tableName}</td></tr>`;
+                    return;
+                }
+
+                let headerHTML = '<tr>';
+                Object.keys(data[0]).forEach(key => {
+                    headerHTML += `<th class="px-3 py-3 text-primary text-uppercase" style="font-size: 0.75rem;">${key}</th>`;
+                });
+                if (tableName === 'verifications') headerHTML += `<th class="px-3 py-3 text-danger text-uppercase" style="font-size: 0.75rem;">Akcje</th>`;
+                head.innerHTML = headerHTML + '</tr>';
+
+                data.forEach(row => {
+                    let rowHTML = '<tr>';
+                    Object.values(row).forEach(val => {
+                        rowHTML += `<td class="px-3 py-2">${val !== null ? val : '<span class="text-muted">brak</span>'}</td>`;
+                    });
+
+                    if (tableName === 'verifications') {
+                        rowHTML += `
+                            <td class="px-3 py-2">
+                                <button class="btn btn-danger btn-sm px-2" onclick="deleteTeam('${row.druzyna}')" style="font-size: 0.7rem;">
+                                    USUŃ DRUŻYNĘ
+                                </button>
+                            </td>`;
+                    }
+                    body.innerHTML += rowHTML + '</tr>';
+                });
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('tableBody').innerHTML = `<tr><td colspan="10" class="text-center text-danger">Błąd połączenia z API bota.</td></tr>`;
+            });
+    }
+
+    function deleteTeam(teamName) {
+        if (!confirm(`UWAGA!\n\nCzy na pewno chcesz usunąć drużynę: "${teamName}"?\nOperacja usunie rolę na Discordzie, kanał tekstowy oraz wszystkie rekordy w bazie danych.`)) return;
+
+        const btn = event.target;
+        btn.disabled = true;
+        btn.innerText = "USUWANIE...";
+
+        fetch('/bot/delete-team', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `teamName=${encodeURIComponent(teamName)}`
+        })
+        .then(res => res.text())
+        .then(msg => {
+            alert(msg);
+            loadTable(currentTable); 
+        })
+        .catch(err => {
+            alert("Błąd podczas usuwania: " + err);
+            btn.disabled = false;
+            btn.innerText = "USUŃ DRUŻYNĘ";
+        });
+    }
+
+    function checkStatus() {
+        fetch('/bot/check-status')
+            .then(res => res.json())
+            .then(data => {
+                const el = document.getElementById('statusIndicator');
+                if (data.status === "Online") {
+                    el.innerHTML = `● STATUS: ONLINE <span class="badge bg-dark ms-2" style="font-size: 0.6rem;">${data.ping}</span>`;
+                    el.className = "mb-4 status-online";
+                } else {
+                    el.innerHTML = `● STATUS: OFFLINE`;
+                    el.className = "mb-4 status-offline";
+                }
+            })
+            .catch(() => {
+                const el = document.getElementById('statusIndicator');
+                el.innerHTML = `● STATUS: BŁĄD POŁĄCZENIA`;
+                el.className = "mb-4 status-offline";
+            });
+    }
+
+    // Inicjalizacja
+    setInterval(checkStatus, 3000);
+    checkStatus();
+    loadTable('verifications'); 
+</script>
+
+</body>
+</html>
